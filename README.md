@@ -22,7 +22,16 @@ cd cp_mnodes
 
 2. **启动复制或恢复任务。** 按任务文档准备控制目录和节点配置。[projset 复制](ops/copy/README.md)、[projset 恢复](docs/operations/projset-recovery.md)、[固定清单补拷](docs/fixed-manifest-copy.md)。
 
-3. **查找脚本、构建运行包或本地验证。**
+3. **多节点扫描存储占用。** 使用 GNU `du` 只读扫描 `/share-mixed/projset`，按磁盘分配字节汇总到第 5 层。将示例节点名换成能免交互 SSH 登录、已挂载该目录且安装了 GNU `du` 的节点别名。`--per-node` 指定每节点并行任务数。
+
+   ```bash
+   python3 ops/diagnostics/projset_usage.py start --nodes master-0 worker-0 --per-node 2
+   python3 ops/diagnostics/projset_usage.py status --watch
+   ```
+
+   启动命令输出运行目录，扫描结束后可在其中查看 `directories-depth5.csv` 和 `REPORT.md`。状态为 `complete` 时表示扫描完成且没有记录错误。[扫描口径与结果说明](docs/analysis/projset-depth5-20261102/README.md)。
+
+4. **查找脚本、构建运行包或本地验证。**
 
    ```bash
    python3 tools/repo.py list
