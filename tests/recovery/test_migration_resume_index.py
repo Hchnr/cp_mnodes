@@ -39,7 +39,7 @@ def receipt(path, results, day=1):
 
 class ResumeIndexTests(unittest.TestCase):
     def setUp(self):
-        temp = tempfile.TemporaryDirectory(dir=WORK, prefix='resume-index-fixture-')
+        temp = tempfile.TemporaryDirectory(prefix='resume-index-fixture-')
         self.addCleanup(temp.cleanup)
         self.base = Path(temp.name)
         self.control = self.base / 'control'
